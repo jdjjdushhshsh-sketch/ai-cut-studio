@@ -1138,13 +1138,16 @@ async function main() {
   await ensureServer();
   log(`使用服务 ${BASE_URL}`);
 
+  // 优先 Google Chrome：它内置 H.264/AAC 专有编解码器，能播放测试用的 MP4；
+  // 部分 Linux 发行版 / CI 的 chromium 包不带 H.264，会导致视频素材无法导入。
   const executableCandidates = [
     process.env.CHROME_PATH,
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/opt/google/chrome/google-chrome',
     '/usr/local/bin/chromium-browser',
     '/usr/bin/chromium-browser',
     '/usr/bin/chromium',
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable',
     chromium.executablePath(),
   ].filter(Boolean);
   const executablePath = executableCandidates.find((candidate) => existsSync(candidate));

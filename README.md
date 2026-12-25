@@ -75,7 +75,7 @@ npm run test:e2e     # 真实 Chromium 端到端验收（约 90 秒，自动启�
 - **AI 模式**：表单与 Provider 说明校验；生成 3 镜头 8.0s 方案；停用/恢复镜头触发越界字幕并适配；改镜头时长、字幕文案/起止、增删字幕；镜头上下移/移除并再次适配；配乐 45% + 循环 + 切 16:9；确认替换并保留素材库；应用后手动把首镜头改为 2s（总 4.0s）；导出 `ai-export.mp4` 并校验 854×480、字幕烧录位置与配乐电平。
 - **手机视口**：390×844 触控仿真下无横向滚动、单屏布局；上传、片段/字幕/配乐/素材 Tab、播放、AI 表单与导出弹窗的按钮均在视口内。
 
-脚本默认按 `CHROME_PATH` → `/usr/local/bin/chromium-browser` → 系统 Chrome → `playwright-core` 自带 Chromium 的顺序查找浏览器；需要系统安装 `ffmpeg`、`ffprobe` 用于生成夹具与校验导出。产物写入 `e2e/artifacts/`（截图与两段成片，已 gitignore）。环境变量：`E2E_BASE_URL` 指定已启动的服务，`E2E_SKIP_EXPORT=1` 跳过导出（调试交互用）。
+脚本默认按 `CHROME_PATH` → Google Chrome → `/usr/local/bin/chromium-browser` → 系统 Chromium → `playwright-core` 自带 Chromium 的顺序查找浏览器；**推荐使用带 H.264/AAC 编解码器的 Google Chrome**（部分 Linux 发行版的 Chromium 不带 H.264，测试 MP4 会无法导入），并需要系统安装 `ffmpeg`、`ffprobe` 用于生成夹具与校验导出。产物写入 `e2e/artifacts/`（截图与两段成片，已 gitignore）。环境变量：`E2E_BASE_URL` 指定已启动的服务，`E2E_SKIP_EXPORT=1` 跳过导出（调试交互用）。
 
 GitHub Actions 工作流 `.github/workflows/ci.yml` 在 push / PR 时执行：安装依赖 → 类型检查 → 单元测试 → 构建 → 生成夹具 → 安装 Chromium → 完整 E2E → 上传截图/成片产物。
 
