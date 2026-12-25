@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+dist-ssr/
+*.local
+
+# self-hosted FFmpeg core (copied from node_modules by postinstall)
+public/ffmpeg/
+
+# test artifacts
+test-results/
+playwright-report/
+e2e/artifacts/
+coverage/
+.vite/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
