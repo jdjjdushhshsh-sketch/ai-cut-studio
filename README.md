@@ -2,6 +2,8 @@
 
 真正可运行的跨平台网页视频剪辑应用：**纯浏览器手动剪辑 + 可编辑、可替换的 AI 剪辑方案 + 浏览器内 FFmpeg MP4 导出**。支持电脑与手机浏览器，基于 React 19、TypeScript、Tailwind CSS、HTML5 Video 与 FFmpeg.wasm。
 
+> **在线使用：<https://jdjjdushhshsh-sketch.github.io/ai-cut-studio/>**（GitHub Pages，首次打开后导出时需加载约 30 MB 的 FFmpeg 核心）
+
 > 所有功能均在真实浏览器中验证：上传多段视频/图片/音乐 → 裁剪、分割、删除、拖动排序、配乐、字幕 → 导出 H.264/AAC MP4 并下载；AI 模式生成可编辑方案，确认后进入时间轴继续手动修改。
 
 | 桌面剪辑器 | AI 方案编辑 | 手机端（390×844） |
