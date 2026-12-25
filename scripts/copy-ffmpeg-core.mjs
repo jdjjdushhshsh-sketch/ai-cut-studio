@@ -9,7 +9,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const srcDir = join(root, 'node_modules', '@ffmpeg', 'core', 'dist', 'umd');
+// 0.12.x 的 @ffmpeg/ffmpeg 在浏览器里用 module worker 加载核心：
+// 它先尝试 importScripts（module worker 不允许），再回退到动态 import(blobURL)，
+// 因此必须提供 ESM 版核心（默认导出 createFFmpegCore），UMD 版会在动态 import 时失败。
+const srcDir = join(root, 'node_modules', '@ffmpeg', 'core', 'dist', 'esm');
 const dstDir = join(root, 'public', 'ffmpeg');
 const files = ['ffmpeg-core.js', 'ffmpeg-core.wasm'];
 
